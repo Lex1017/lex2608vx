@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>黄乐欣 · 个人简历</title>
+  <!-- Tailwind CSS v3 + Font Awesome (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- 霞鹜文楷 (开源) -->
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 全局重置 & 兼容 ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+      background: #A2D4E8; /* fallback */
+    }
+    /* 四色渐变背景 – 浅色 (默认) */
+    .bg-theme {
+      background: linear-gradient(135deg, #A2D4E8, #B1E9CD, #E9EDBC, #F8E1E1);
+      background-size: 400% 400%;
+      animation: gradientFlow 15s ease infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    /* 深色模式 - 四色渐变 */
+    .dark .bg-theme {
+      background: linear-gradient(135deg, #1F2924, #364B40, #6B523A, #4A3833) !important;
+      background-size: 400% 400% !important;
+      animation: gradientFlow 15s ease infinite !important;
+    }
+    /* 卡片底色 */
+    .card-bg {
+      background: rgba(255,255,255,0.32);
+      backdrop-filter: blur(2px);
+      transition: background 0.3s;
+    }
+    .dark .card-bg {
+      background: rgba(99,126,111,0.28) !important;
+    }
+    /* 文字色 */
+    .text-body { color: #2F3834; }
+    .dark .text-body { color: #E4E9E6; }
+    .text-title { color: #384E43; }
+    .dark .text-title { color: #D4C6AD; }
+    .text-accent { color: #D17C7C; }
+    .dark .text-accent { color: #D87466; }
+    .border-accent { border-color: #D17C7C; }
+    .dark .border-accent { border-color: #D87466; }
+    /* 下划线强调 */
+    .underline-accent {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #D17C7C;
+      text-decoration-thickness: 2px;
+    }
+    .dark .underline-accent {
+      text-decoration-color: #D87466;
+    }
+
+    /* 霞鹜文楷 标题 */
+    .font-lxgw {
+      font-family: 'LXGW WenKai TC', 'LXGW WenKai', serif;
+    }
+
+    /* ===== 侧边卡片 ===== */
+    .sidebar-card {
+      border-radius: 2rem;
+      border: 2px solid rgba(209, 124, 124, 0.4);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .dark .sidebar-card {
+      border-color: rgba(216, 116, 102, 0.4);
+    }
+    .sidebar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    /* ===== 顶部竹子剪影 (SVG) ===== */
+    .bamboo-svg {
+      opacity: 0.12;
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      z-index: 0;
+    }
+    .dark .bamboo-svg {
+      opacity: 0.08;
+    }
+
+    /* ===== 浮动气泡粒子 (精简) ===== */
+    .bubble {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 12s infinite alternate ease-in-out;
+    }
+    .dark .bubble {
+      background: rgba(255,255,255,0.06);
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) scale(1); opacity: 0.3; }
+      100% { transform: translateY(-80px) scale(1.1); opacity: 0.6; }
+    }
+
+    /* ===== 淡金色静态流光纹样 (简化) ===== */
+    .gold-shimmer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(218, 195, 138, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 80% 70%, rgba(218, 195, 138, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .dark .gold-shimmer {
+      opacity: 0.3;
+    }
+
+    /* ===== 进入视口淡入 ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== 打印样式 ===== */
+    @media print {
+      body { background: white !important; }
+      .bg-theme { background: white !important; animation: none !important; }
+      .card-bg { background: white !important; backdrop-filter: none !important; border: 1px solid #ccc !important; }
+      .bubble, .gold-shimmer, .bamboo-svg, .no-print { display: none !important; }
+      .sidebar-card { box-shadow: none !important; border: 1px solid #aaa !important; }
+      .dark .text-body, .text-body { color: black !important; }
+      .dark .text-title, .text-title { color: #222 !important; }
+      .dark .text-accent, .text-accent { color: #b05a5a !important; }
+      .print-name { display: block !important; }
+      .print-hide-name { display: none !important; }
+      img { max-width: 100%; page-break-inside: avoid; }
+      .project-grid { page-break-inside: avoid; }
+      /* 打印时姓名文字 + 图片同时显示 */
+      .print-name-text { display: inline-block !important; }
+    }
+    /* 默认隐藏打印文字姓名 */
+    .print-name-text { display: none; }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 768px) {
+      .sidebar-card { border-radius: 1.5rem; }
+    }
+    /* 移动端禁用hover */
+    @media (hover: none) {
+      .sidebar-card:hover { transform: none !important; }
+      .project-card:hover { transform: none !important; }
+      .skill-tag:hover { transform: none !important; }
+    }
+
+    /* ===== 技能标签 ===== */
+    .skill-tag {
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .skill-tag:hover {
+      transform: scale(1.04);
+    }
+
+    /* 画廊图片 */
+    .gallery-img {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border-radius: 1rem;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+    .gallery-img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    }
+    /* 移动端禁用hover */
+    @media (hover: none) {
+      .gallery-img:hover { transform: none; }
+    }
+
+    /* 按钮 */
+    .btn-theme {
+      background: rgba(255,255,255,0.25);
+      border: 1px solid rgba(209,124,124,0.3);
+      color: #2F3834;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .dark .btn-theme {
+      background: rgba(99,126,111,0.3);
+      border-color: rgba(216,116,102,0.3);
+      color: #E4E9E6;
+    }
+    .btn-theme:hover {
+      background: rgba(209,124,124,0.15);
+    }
+    .dark .btn-theme:hover {
+      background: rgba(216,116,102,0.15);
+    }
+  </style>
+</head>
+<body class="bg-theme text-body relative">
+
+  <!-- 淡金色流光纹样 (静态) -->
+  <div class="gold-shimmer"></div>
+
+  <!-- 竹子剪影 SVG (顶部) -->
+  <div class="bamboo-svg">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 80 Q100 30 200 60 T400 40 T600 70 T800 30 T1000 60 T1200 40 L1200 120 L0 120 Z" fill="currentColor" opacity="0.3" />
+      <path d="M0 100 Q150 60 300 80 T500 60 T700 90 T900 50 T1100 80 L1200 60 L1200 120 L0 120 Z" fill="currentColor" opacity="0.2" />
+      <path d="M50 110 Q120 80 200 95 T350 75 T500 100 T650 70 T800 95 T950 65 T1100 90 L1200 70 L1200 120 L0 120 Z" fill="currentColor" opacity="0.15" />
+    </svg>
+  </div>
+
+  <!-- 浮动气泡粒子 (极简) -->
+  <div class="bubble" style="width:60px;height:60px;bottom:10%;left:5%;"></div>
+  <div class="bubble" style="width:40px;height:40px;bottom:30%;right:8%;animation-duration:15s;"></div>
+  <div class="bubble" style="width:80px;height:80px;bottom:60%;left:3%;animation-duration:18s;"></div>
+  <div class="bubble" style="width:30px;height:30px;bottom:70%;right:4%;animation-duration:13s;"></div>
+
+  <!-- ===== 主容器 ===== -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- 右上角按钮 (主题+打印) -->
+    <div class="flex justify-end gap-3 mb-4 no-print">
+      <button id="themeToggle" class="btn-theme flex items-center gap-2">
+        <i class="fas fa-moon"></i> <span id="themeLabel">主题</span>
+      </button>
+      <button id="printBtn" class="btn-theme flex items-center gap-2">
+        <i class="fas fa-print"></i> 打印
+      </button>
+    </div>
+
+    <!-- ===== 左右分栏 ===== -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- ====== 左侧：侧边卡片 ====== -->
+      <aside class="lg:col-span-1">
+        <div class="sidebar-card card-bg p-6 md:p-8 sticky top-6">
+          <!-- 姓名：书法图片 (不显示文字) -->
+          <div class="flex justify-center mb-4 print-hide-name">
+            <img src="name.jpg" alt="黄乐欣" class="w-40 h-auto rounded-2xl shadow-sm border border-accent/20">
+          </div>
+          <!-- 打印时额外显示文字姓名 -->
+          <div class="hidden print:block text-center print-name-text text-3xl font-bold text-gray-800 mb-2">黄乐欣</div>
+
+          <div class="space-y-3 text-sm md:text-base">
+            <p><i class="fas fa-phone text-accent w-6"></i> 15016552890</p>
+            <p><i class="fas fa-envelope text-accent w-6"></i> 2823842534@qq.com</p>
+            <p><i class="fas fa-university text-accent w-6"></i> 广州大学</p>
+            <p><i class="fas fa-graduation-cap text-accent w-6"></i> 行政管理</p>
+            <p><i class="fas fa-calendar-alt text-accent w-6"></i> 2026年9月入学</p>
+          </div>
+
+          <!-- 个人简介（放大字号） -->
+          <div class="mt-6 pt-4 border-t border-accent/20 text-base md:text-lg leading-relaxed text-body/90">
+            <p class="font-medium">热爱技术、乐于探索的准大一新生，期待在大学充实自我，不断成长。</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ====== 右侧：主内容 ====== -->
+      <main class="lg:col-span-2 space-y-8">
+
+        <!-- 教育背景 -->
+        <section class="card-bg rounded-3xl p-6 md:p-8 fade-in">
+          <h2 class="font-lxgw text-2xl md:text-3xl text-title font-semibold border-b border-accent/30 pb-2 mb-4">教育背景</h2>
+          <div class="text-base md:text-lg">
+            <p><span class="font-semibold">广州大学</span> ｜ 行政管理 ｜ 2026.09 – 至今</p>
+            <p class="mt-1 text-body/80">预期课程：政治学原理、管理学、高等数学</p>
+          </div>
+        </section>
+
+        <!-- 专业技能 -->
+        <section class="card-bg rounded-3xl p-6 md:p-8 fade-in">
+          <h2 class="font-lxgw text-2xl md:text-3xl text-title font-semibold border-b border-accent/30 pb-2 mb-4">专业技能</h2>
+          <ul class="list-disc pl-5 space-y-2 text-base md:text-lg">
+            <li><span class="underline-accent font-medium">计算机基础：</span>熟练Windows系统；主动了解AI工具，尝试结合人文专业探索应用。</li>
+            <li><span class="underline-accent font-medium">办公软件：</span>掌握Word、PPT基础操作，可以完成文档排版、演示文稿制作。</li>
+            <li><span class="underline-accent font-medium">文字能力：</span>擅长文字总结、素材整理，有文案编辑相关经验。</li>
+          </ul>
+        </section>
+
+        <!-- 实践经历 -->
+        <section class="card-bg rounded-3xl p-6 md:p-8 fade-in">
+          <h2 class="font-lxgw text-2xl md:text-3xl text-title font-semibold border-b border-accent/30 pb-2 mb-4">实践经历</h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xl font-semibold text-title">班级学生干部 ｜ 2020 – 2026</h3>
+              <p class="text-sm text-body/70 mt-0.5">岗位：班长、团支书、心理委员、宣传委员、电教委员</p>
+              <p class="mt-2 text-base md:text-lg">工作简述：负责班级事务组织、通知传达、宣传相关工作。</p>
+              <p class="mt-1 text-base md:text-lg text-body/80">收获：锻炼沟通协调能力，建立责任意识，学会平衡个人事务和集体工作。</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold text-title">社会志愿服务</h3>
+              <p class="text-base md:text-lg">简述：累计志愿时长80小时</p>
+              <p class="text-base md:text-lg text-body/80">收获：拥有共情能力，提升团队协作能力。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 个人特长 & 兴趣爱好 -->
+        <section class="card-bg rounded-3xl p-6 md:p-8 fade-in">
+          <h2 class="font-lxgw text-2xl md:text-3xl text-title font-semibold border-b border-accent/30 pb-2 mb-4">个人特长 &amp; 兴趣爱好</h2>
+          <div class="text-base md:text-lg space-y-2">
+            <p><span class="font-medium underline-accent">文字整理归纳，</span><span class="font-medium underline-accent">快速学习，</span><span class="font-medium underline-accent">沟通表达</span></p>
+            <p class="text-body/80">爱好：阅读、运动、简单编程学习、摄影</p>
+          </div>
+        </section>
+
+        <!-- 个人生活标签画廊 (4组) -->
+        <section class="card-bg rounded-3xl p-6 md:p-8 fade-in">
+          <h2 class="font-lxgw text-2xl md:text-3xl text-title font-semibold border-b border-accent/30 pb-2 mb-4">个人生活标签画廊</h2>
+
+          <!-- AI探索者 -->
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-title mb-2"><i class="fas fa-robot text-accent mr-2"></i>AI探索者</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <img src="ai1.jpg" alt="AI探索1" class="gallery-img" loading="lazy">
+              <img src="ai2.jpg" alt="AI探索2" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+          <!-- 徒步爱好者 -->
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-title mb-2"><i class="fas fa-hiking text-accent mr-2"></i>徒步爱好者</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <img src="walk1.jpg" alt="徒步1" class="gallery-img" loading="lazy">
+              <img src="walk2.jpg" alt="徒步2" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+          <!-- 美食爱好者 -->
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-title mb-2"><i class="fas fa-utensils text-accent mr-2"></i>美食爱好者</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <img src="food1.jpg" alt="美食1" class="gallery-img" loading="lazy">
+              <img src="food2.jpg" alt="美食2" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+          <!-- 生活探险家 -->
+          <div>
+            <h3 class="text-xl font-semibold text-title mb-2"><i class="fas fa-compass text-accent mr-2"></i>生活探险家</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <img src="life1.jpg" alt="生活1" class="gallery-img" loading="lazy">
+              <img src="life2.jpg" alt="生活2" class="gallery-img" loading="lazy">
+            </div>
+          </div>
+        </section>
+
+        <!-- 个人小结 -->
+        <section class="card-bg rounded-3xl p-6 md:p-8 fade-in">
+          <h2 class="font-lxgw text-2xl md:text-3xl text-title font-semibold border-b border-accent/30 pb-2 mb-4">个人小结</h2>
+          <div class="text-center space-y-3">
+            <p class="text-3xl md:text-4xl font-lxgw text-title tracking-widest">保持热忱，奔赴山海。</p>
+            <p class="text-base md:text-lg text-body/80">期待在大学积极参与实践，不断提升自我。</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===== JavaScript (兼容老旧WebView) ===== -->
+  <script>
+    (function() {
+      "use strict";
+
+      // ----- 主题切换 (localStorage + 系统偏好) -----
+      var themeToggle = document.getElementById('themeToggle');
+      var themeLabel = document.getElementById('themeLabel');
+      var html = document.documentElement;
+
+      // 读取存储主题 (try-catch)
+      var storedTheme = null;
+      try {
+        storedTheme = localStorage.getItem('resume-theme');
+      } catch(e) { /* ignore */ }
+
+      // 检测系统主题
+      var prefersDark = false;
+      try {
+        prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch(e) { /* ignore */ }
+
+      // 初始化主题
+      var currentTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+      applyTheme(currentTheme);
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          html.classList.add('dark');
+          if (themeLabel) themeLabel.textContent = '深色';
+          // 更新按钮图标
+          var icon = themeToggle?.querySelector('i');
+          if (icon) icon.className = 'fas fa-sun';
+        } else {
+          html.classList.remove('dark');
+          if (themeLabel) themeLabel.textContent = '浅色';
+          var icon = themeToggle?.querySelector('i');
+          if (icon) icon.className = 'fas fa-moon';
+        }
+        // 存储 (try-catch)
+        try {
+          localStorage.setItem('resume-theme', theme);
+        } catch(e) { /* ignore */ }
+        currentTheme = theme;
+      }
+
+      // 切换主题
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+          var next = currentTheme === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+        });
+      }
+
+      // ----- 打印按钮 -----
+      var printBtn = document.getElementById('printBtn');
+      if (printBtn) {
+        printBtn.addEventListener('click', function() {
+          window.print();
+        });
+      }
+
+      // ----- 淡入动画 (Intersection Observer 兼容) -----
+      var fadeElements = document.querySelectorAll('.fade-in');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.1 });
+        fadeElements.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        // 降级：全部显示
+        fadeElements.forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }
+
+      // ----- 静态内容完整，JS失败不影响显示 -----
+
+    })();
+  </script>
+
+</body>
+</html>
